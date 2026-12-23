@@ -1,148 +1,58 @@
-# PCWA Scam Awareness Practice
+# PCWA Senior Scam Awareness Simulator
 
-**Project:** PCWA Senior Scam Awareness Simulator
-**Created by:** Nolan Hill
+The simulator helps older adults recognize scams and practice safer responses.
+Learners review simulated messages, calls, or websites, make choices, and see
+feedback and outcomes. The interface includes keyboard controls, adjustable
+text, transcripts, and labeled stage progress.
 
-**Purpose:** Introduces the active accessible simulator, repository layout,
-local development workflow, scenario architecture, and deployment safeguards.
+The supported entry point is [AccessiblePrototype.aspx](PrototypeWebApp/AccessiblePrototype.aspx).
+The app uses ASP.NET Web Forms, Visual Basic, and .NET Framework 4.7.2.
+JavaScript runs scenarios in the browser. The XML catalog lists the scenarios,
+and each scenario file defines its routes and content. The app can also be
+built as a static package.
 
-## Project Purpose
+## Run locally
 
-This repository contains an interactive learning application that helps older
-adult learners recognize scam warning signs, practice safer decisions, and see
-the consequences of risky choices without using real personal or financial
-information.
-
-## Project Context
-
-This application was developed as a school internship project by Nolan, Will,
-Joe, and Ari. Requirements, team tasks, and planning items are tracked in
-Microsoft Planner.
-
-## Current Product Status
-
-The accessible XML-driven application is the active flagship product. Its entry
-page is `PrototypeWebApp/AccessiblePrototype.aspx`, and `Web.config` configures
-the site root to open that page automatically.
-
-The accessible XML-driven application is the repository's primary
-implementation. The former modern prototype is retained only through its
-historical branch as an archive.
-
-## Enabled Scenarios
-
-- Bank fraud alert
-- Grandchild Emergency Call
-- Tech Support Pop-Up Scam
-- Package Delivery Text Scam
-- Online Friendship / Romance Scam
-- Fake Charity / Disaster Donation Scam
-- Government / Social Security Threat Call
-- Sweepstakes / Prize Advance-Fee Scam
-
-Future scenarios should use the same catalog-based XML architecture.
-
-## Technology Stack
-
-- ASP.NET Web Forms with VB.NET
-- .NET Framework 4.7.2
-- Client-side JavaScript and XML scenario files
-- HTML and CSS designed for an accessible, responsive interface
-- NuGet package restore for `Microsoft.CodeDom.Providers.DotNetCompilerPlatform`
-- IIS Express for local hosting
-- Azure App Service for deployment
-
-## Repository Layout
-
-The repository root contains this README and the `PrototypeWebApp` application
-directory. Open `PrototypeWebApp/PrototypeWebApp.sln` in Visual Studio.
-
-Important paths:
-
-- `PrototypeWebApp/AccessiblePrototype.aspx` — flagship entry page
-- `PrototypeWebApp/prototypes/scenarios.xml` — scenario catalog
-- `PrototypeWebApp/prototypes/*.xml` — independent scenario definitions
-- `PrototypeWebApp/Scripts/` — generic scenario engine and accessible renderer
-- `PrototypeWebApp/Content/` — flagship stylesheet
-- `PrototypeWebApp/SCENARIO-XML-GUIDE.md` — detailed authoring guide
-
-## Local Setup Requirements
-
-Install Visual Studio 2022 with the ASP.NET and web development workload and the
-.NET Framework 4.7.2 developer tools. NuGet restore must be available so the
-project-local `packages/` directory can be recreated. That directory, build
-outputs, Visual Studio user settings, and local deployment metadata are ignored
-by Git.
-
-## Build and Run
-
-1. Open `PrototypeWebApp/PrototypeWebApp.sln` in Visual Studio.
-2. Restore NuGet packages if Visual Studio does not restore them automatically.
-3. Select the Debug configuration and build the solution.
-4. Start the application with IIS Express.
-5. Open either `/` or `/AccessiblePrototype.aspx` on the local site.
-6. Confirm the chooser displays all eight enabled scenarios.
-
-From a Visual Studio Developer PowerShell prompt, a Debug rebuild can also be
-run from the repository root:
+Install Git and Visual Studio 2022 on Windows with the **ASP.NET and web
+development** workload, IIS Express, and .NET Framework 4.7.2 developer tools.
 
 ```powershell
-msbuild PrototypeWebApp\PrototypeWebApp.sln /t:Rebuild /p:Configuration=Debug
+git clone https://github.com/nolanhills/PCWA-INTERNSHIP-SUMMER26.git
+cd PCWA-INTERNSHIP-SUMMER26
 ```
 
-The application must be served through IIS Express, IIS, or another web server.
-Opening the ASPX file directly from disk will not support the browser `fetch()`
-requests used to load the catalog and scenario XML.
+1. Open [PrototypeWebApp.sln](PrototypeWebApp/PrototypeWebApp.sln).
+2. Restore NuGet packages and build the Debug configuration.
+3. Start **IIS Express**. Open its site root or `/AccessiblePrototype.aspx`.
+   The configured URL is [https://localhost:44310/](https://localhost:44310/).
 
-## XML Scenario Architecture
+## Enabled scenarios
 
-`PrototypeWebApp/Scripts/accessibility-simulator.js` initializes the interface
-and asks `PrototypeWebApp/Scripts/scenario-engine.js` to load
-`PrototypeWebApp/prototypes/scenarios.xml`. Each enabled catalog entry points to
-one scenario XML file. In that file:
+1. Bank Fraud Scam
+2. Grandchild Emergency Scam
+3. Tech Pop-Up Scam
+4. Package Delivery Text Scam
+5. Online Romance Scam
+6. Fake Charity Scam
+7. Social Security Scam
+8. Sweepstakes Prize Scam
+9. Medicare Benefits Scam
+10. Home Repair Scam
 
-- `<commands>` controls choices, destinations, loops, and terminal stops.
-- `<presentation>` supplies learner-facing artifacts, transcripts, feedback,
-  warning signs, stage information, outcomes, and optional media paths from each
-  scene artifact's `<media>` element.
+The [catalog](PrototypeWebApp/prototypes/scenarios.xml) controls this list.
+[Media](PrototypeWebApp/media/) contains 95 MP4s. Artifacts and transcripts
+support scenes with or without video.
 
-Routing remains authoritative in `<commands>`. Presentation metadata cannot
-change a destination. Stable `choiceId` values let authors preserve distinct
-feedback even when multiple choices share a destination.
+## Developer resources
 
-## Missing-Media Behavior
+| Topic | Start here |
+| --- | --- |
+| App source | [Page and project](PrototypeWebApp/), [JavaScript](PrototypeWebApp/Scripts/), and [CSS](PrototypeWebApp/Content/) |
+| Development workflow | [Contributing](CONTRIBUTING.md) |
+| Runtime and accessibility | [Architecture](docs/ARCHITECTURE.md) and [accessibility reference](PrototypeWebApp/ACCESSIBLE-PROTOTYPE.md) |
+| Scenario changes | [XML guide and checklist](PrototypeWebApp/SCENARIO-XML-GUIDE.md) |
+| Build and packaging | [Deployment](docs/DEPLOYMENT.md) |
+| Reviewed baseline and Book 2 | [Project status](docs/PROJECT-STATUS.md) |
 
-Bank Alert includes eight playable supporting videos. Other current scenarios
-declare planned media as unavailable through each artifact's `<media>` element.
-The application continues to show the simulated artifact, transcript, decisions,
-feedback, and outcome so every scenario remains understandable and completable
-without media.
-
-## Azure Deployment Overview
-
-The Azure target is the App Service named `AccessiblePrototypePCWAnolan`.
-Publishing is a manual Visual Studio workflow and is not triggered by a commit.
-The Visual Studio publish profile is stored locally under
-`PrototypeWebApp/My Project/PublishProfiles/` and is ignored by Git. Azure
-service-dependency metadata is also local and ignored. Never add credentials,
-subscription identifiers, passwords, or publish secrets to the repository.
-
-Before publishing, verify a clean intended branch, restore packages, run the
-Debug and Release builds, and inspect the publish settings. After publishing,
-smoke-test `/`, `/AccessiblePrototype.aspx`, the chooser, and every enabled
-scenario.
-
-## Branch Strategy
-
-- `main` is the stable integration target for the flagship application.
-- The former modern-prototype branch is retained as a historical archive and
-  should not receive flagship changes.
-- New scenarios should be developed on focused branches and reviewed before
-  being integrated into the flagship branch.
-
-## Further Documentation
-
-- See `PrototypeWebApp/ACCESSIBLE-PROTOTYPE.md` for runtime architecture,
-  accessibility behavior, testing, and publishing details.
-- See `PrototypeWebApp/SCENARIO-XML-GUIDE.md` for XML schema, routing,
-  presentation metadata, media declarations, and route-validation guidance.
+Created by Nolan Hill. Developed by Nolan Hill, Will, Joe, and Ari through the
+PCWA internship program at Pennsylvania Highlands Community College.
